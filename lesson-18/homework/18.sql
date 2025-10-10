@@ -1,4 +1,4 @@
--- 1️⃣ Temporary table: MonthlySales
+--1
 SELECT ProductID,
        SUM(Quantity) AS TotalQuantity,
        SUM(Quantity * p.Price) AS TotalRevenue
@@ -12,7 +12,7 @@ GROUP BY ProductID;
 SELECT * FROM #MonthlySales;
 
 
--- 2️⃣ View: vw_ProductSalesSummary
+--2
 CREATE VIEW vw_ProductSalesSummary AS
 SELECT p.ProductID,
        p.ProductName,
@@ -23,7 +23,7 @@ LEFT JOIN Sales s ON p.ProductID = s.ProductID
 GROUP BY p.ProductID, p.ProductName, p.Category;
 
 
--- 3️⃣ Function: fn_GetTotalRevenueForProduct
+--3
 CREATE FUNCTION fn_GetTotalRevenueForProduct(@ProductID INT)
 RETURNS DECIMAL(10,2)
 AS
@@ -37,7 +37,7 @@ BEGIN
 END;
 
 
--- 4️⃣ Function: fn_GetSalesByCategory
+--4
 CREATE FUNCTION fn_GetSalesByCategory(@Category VARCHAR(50))
 RETURNS TABLE
 AS
@@ -53,7 +53,7 @@ RETURN
 );
 
 
--- 5️⃣ Function: fn_IsPrime
+--5
 CREATE FUNCTION fn_IsPrime(@Number INT)
 RETURNS VARCHAR(3)
 AS
@@ -73,7 +73,7 @@ BEGIN
 END;
 
 
--- 6️⃣ Function: fn_GetNumbersBetween
+--6
 CREATE FUNCTION fn_GetNumbersBetween(@Start INT, @End INT)
 RETURNS @Numbers TABLE (Number INT)
 AS
@@ -88,7 +88,7 @@ BEGIN
 END;
 
 
--- 7️⃣ Nth Highest Distinct Salary
+--7
 CREATE FUNCTION getNthHighestSalary(@N INT)
 RETURNS TABLE
 AS
@@ -106,7 +106,7 @@ RETURN
 );
 
 
--- 8️⃣ Person with the most friends
+--8
 SELECT id, COUNT(*) AS num
 FROM (
     SELECT requester_id AS id, accepter_id AS friend
@@ -120,7 +120,7 @@ ORDER BY num DESC
 OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY;
 
 
--- 9️⃣ View: vw_CustomerOrderSummary
+--9
 CREATE VIEW vw_CustomerOrderSummary AS
 SELECT 
     c.customer_id,
@@ -133,7 +133,7 @@ LEFT JOIN Orders o ON c.customer_id = o.customer_id
 GROUP BY c.customer_id, c.name;
 
 
--- 🔟 Fill missing gaps
+--10
 SELECT RowNumber,
        FIRST_VALUE(TestCase) OVER (ORDER BY RowNumber
            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS Workflow
