@@ -1,4 +1,4 @@
--- 1️⃣ Task 1: Employee Bonus Stored Procedure
+--1
 CREATE PROCEDURE sp_EmployeeBonus
 AS
 BEGIN
@@ -24,7 +24,7 @@ BEGIN
 END;
 
 
--- 2️⃣ Task 2: Update Salary by Department Stored Procedure
+--2
 CREATE PROCEDURE sp_UpdateDepartmentSalary
     @Department NVARCHAR(50),
     @IncreasePercent DECIMAL(5,2)
@@ -38,7 +38,7 @@ BEGIN
 END;
 
 
--- 3️⃣ Task 3: MERGE Products_Current and Products_New
+--3
 MERGE Products_Current AS target
 USING Products_New AS source
 ON target.ProductID = source.ProductID
@@ -55,7 +55,7 @@ WHEN NOT MATCHED BY SOURCE THEN
 SELECT * FROM Products_Current;
 
 
--- 4️⃣ Task 4: Tree Node Type
+--4
 SELECT 
     id,
     CASE
@@ -66,7 +66,7 @@ SELECT
 FROM Tree;
 
 
--- 5️⃣ Task 5: Confirmation Rate
+--5
 SELECT 
     s.user_id,
     ROUND(
@@ -81,13 +81,13 @@ GROUP BY s.user_id
 ORDER BY s.user_id;
 
 
--- 6️⃣ Task 6: Employees with the Lowest Salary
+--6
 SELECT *
 FROM employees
 WHERE salary = (SELECT MIN(salary) FROM employees);
 
 
--- 7️⃣ Task 7: GetProductSalesSummary Stored Procedure
+--7
 CREATE PROCEDURE GetProductSalesSummary
     @ProductID INT
 AS
