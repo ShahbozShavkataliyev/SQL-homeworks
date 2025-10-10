@@ -1,26 +1,26 @@
--- 1. Employees with Minimum Salary
+-- 1. 
 SELECT *
 FROM employees
 WHERE salary = (SELECT MIN(salary) FROM employees);
 
--- 2. Products Above Average Price
+-- 2. 
 SELECT *
 FROM products
 WHERE price > (SELECT AVG(price) FROM products);
 
--- 3. Employees in Sales Department
+-- 3. 
 SELECT *
 FROM employees
 WHERE department_id = (
     SELECT id FROM departments WHERE department_name = 'Sales'
 );
 
--- 4. Customers with No Orders
+-- 4.
 SELECT *
 FROM customers
 WHERE customer_id NOT IN (SELECT customer_id FROM orders);
 
--- 5. Products with Max Price in Each Category
+-- 5. 
 SELECT *
 FROM products p
 WHERE price = (
@@ -29,7 +29,7 @@ WHERE price = (
     WHERE category_id = p.category_id
 );
 
--- 6. Employees in Department with Highest Average Salary
+-- 6. 
 SELECT *
 FROM employees
 WHERE department_id = (
@@ -39,7 +39,7 @@ WHERE department_id = (
     ORDER BY AVG(salary) DESC
 );
 
--- 7. Employees Earning Above Department Average
+-- 7. 
 SELECT *
 FROM employees e
 WHERE salary > (
@@ -48,7 +48,7 @@ WHERE salary > (
     WHERE department_id = e.department_id
 );
 
--- 8. Students with Highest Grade per Course
+-- 8. 
 SELECT *
 FROM grades g
 WHERE grade = (
@@ -57,7 +57,7 @@ WHERE grade = (
     WHERE course_id = g.course_id
 );
 
--- 9. Third-Highest Price per Category
+-- 9. 
 SELECT p1.*
 FROM products p1
 WHERE 2 = (
@@ -67,7 +67,7 @@ WHERE 2 = (
       AND p2.price > p1.price
 );
 
--- 10. Employees whose Salary Between Company Average and Department Max Salary
+-- 10. 
 SELECT *
 FROM employees e
 WHERE salary > (SELECT AVG(salary) FROM employees)
