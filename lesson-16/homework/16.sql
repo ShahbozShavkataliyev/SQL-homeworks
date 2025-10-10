@@ -1,4 +1,4 @@
--- 1. Recursive query from 1 to 1000
+-- 1. 
 WITH Numbers AS (
     SELECT 1 AS n
     UNION ALL
@@ -7,7 +7,7 @@ WITH Numbers AS (
 SELECT * FROM Numbers
 OPTION (MAXRECURSION 1000);
 
--- 2. Total sales per employee
+-- 2. 
 SELECT e.EmployeeID, e.FirstName, e.LastName, s.TotalSales
 FROM Employees e
 JOIN (
@@ -16,14 +16,14 @@ JOIN (
     GROUP BY EmployeeID
 ) s ON e.EmployeeID = s.EmployeeID;
 
--- 3. Average salary (CTE)
+-- 3.
 WITH AvgSalary AS (
     SELECT AVG(Salary) AS AverageSalary
     FROM Employees
 )
 SELECT * FROM AvgSalary;
 
--- 4. Highest sales per product
+-- 4. 
 SELECT p.ProductID, p.ProductName, ds.MaxSale
 FROM Products p
 JOIN (
@@ -32,7 +32,7 @@ JOIN (
     GROUP BY ProductID
 ) ds ON p.ProductID = ds.ProductID;
 
--- 5. Recursive double numbers < 1,000,000
+-- 5. 
 WITH Doubles AS (
     SELECT 1 AS n
     UNION ALL
@@ -41,7 +41,7 @@ WITH Doubles AS (
 SELECT * FROM Doubles
 OPTION (MAXRECURSION 100);
 
--- 6. Employees with more than 5 sales
+-- 6. 
 WITH EmpSales AS (
     SELECT EmployeeID, COUNT(*) AS SaleCount
     FROM Sales
@@ -52,7 +52,7 @@ FROM Employees e
 JOIN EmpSales s ON e.EmployeeID = s.EmployeeID
 WHERE s.SaleCount > 5;
 
--- 7. Products with total sales > 500
+-- 7. 
 WITH ProductSales AS (
     SELECT ProductID, SUM(SalesAmount) AS TotalSales
     FROM Sales
@@ -63,7 +63,7 @@ FROM Products p
 JOIN ProductSales ps ON p.ProductID = ps.ProductID
 WHERE ps.TotalSales > 500;
 
--- 8. Employees with salaries above average
+-- 8. 
 WITH AvgSalary AS (
     SELECT AVG(Salary) AS AvgSal FROM Employees
 )
@@ -71,7 +71,7 @@ SELECT e.*
 FROM Employees e, AvgSalary a
 WHERE e.Salary > a.AvgSal;
 
--- 9. Top 5 employees by number of orders
+-- 9. 
 SELECT TOP 5 e.FirstName, e.LastName, d.OrderCount
 FROM Employees e
 JOIN (
@@ -81,13 +81,13 @@ JOIN (
 ) d ON e.EmployeeID = d.EmployeeID
 ORDER BY d.OrderCount DESC;
 
--- 10. Sales per product category
+-- 10.
 SELECT p.CategoryID, SUM(s.SalesAmount) AS TotalCategorySales
 FROM Sales s
 JOIN Products p ON s.ProductID = p.ProductID
 GROUP BY p.CategoryID;
 
--- 11. Factorial for numbers
+-- 11. 
 WITH Factorial AS (
     SELECT Number, Number AS Current, 1 AS Result
     FROM Numbers1
@@ -101,7 +101,7 @@ FROM Factorial
 GROUP BY Number
 OPTION (MAXRECURSION 100);
 
--- 12. Split string into characters
+-- 12. 
 WITH Split AS (
     SELECT Id, LEFT(String,1) AS CharPart, SUBSTRING(String,2,LEN(String)) AS Remaining
     FROM Example
@@ -115,7 +115,7 @@ FROM Split
 WHERE CharPart IS NOT NULL
 OPTION (MAXRECURSION 100);
 
--- 13. Sales difference by month
+-- 13.
 WITH MonthlySales AS (
     SELECT FORMAT(SaleDate, 'yyyy-MM') AS Month, SUM(SalesAmount) AS TotalSales
     FROM Sales
@@ -127,7 +127,7 @@ Diff AS (
 )
 SELECT * FROM Diff;
 
--- 14. Employees with > $45,000 per quarter
+-- 14. 
 WITH QuarterlySales AS (
     SELECT EmployeeID, DATEPART(QUARTER, SaleDate) AS QuarterNum, SUM(SalesAmount) AS TotalSales
     FROM Sales
@@ -138,7 +138,7 @@ FROM Employees e
 JOIN QuarterlySales q ON e.EmployeeID = q.EmployeeID
 WHERE q.TotalSales > 45000;
 
--- 15. Fibonacci numbers
+-- 15. 
 WITH Fibonacci AS (
     SELECT 1 AS n, 0 AS a, 1 AS b
     UNION ALL
@@ -148,12 +148,12 @@ SELECT n, a AS FibonacciNumber
 FROM Fibonacci
 OPTION (MAXRECURSION 0);
 
--- 16. Strings with same characters
+-- 16. 
 SELECT *
 FROM FindSameCharacters
 WHERE LEN(Vals) > 1 AND Vals NOT LIKE '%[^' + LEFT(Vals,1) + ']%';
 
--- 17. Generate sequence 1 → 12 → 123 → 1234 → 12345
+-- 17. 
 WITH NumSeq AS (
     SELECT CAST('1' AS VARCHAR(50)) AS seq, 1 AS n
     UNION ALL
@@ -164,7 +164,7 @@ WITH NumSeq AS (
 SELECT * FROM NumSeq
 OPTION (MAXRECURSION 10);
 
--- 18. Employee with most sales in last 6 months
+-- 18.
 WITH Last6Months AS (
     SELECT * FROM Sales
     WHERE SaleDate >= DATEADD(MONTH, -6, GETDATE())
@@ -179,7 +179,7 @@ FROM Employees e
 JOIN EmpSales es ON e.EmployeeID = es.EmployeeID
 ORDER BY es.TotalSales DESC;
 
--- 19. Remove duplicate integer values from string
+-- 19. 
 UPDATE RemoveDuplicateIntsFromNames
 SET Pawan_slug_name = (
     SELECT STRING_AGG(val,'')
